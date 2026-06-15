@@ -7,6 +7,12 @@ const map = new maplibregl.Map({
   style: {
     version: 8,
     sources: {
+      osm: {
+        type: 'raster',
+        tiles: ['https://a.tile.openstreetmap.org/{z}/{x}/{y}.png'],
+        tileSize: 256,
+        attribution: '&copy; OpenStreetMap Contributors',
+        maxzoom: 19,
       hillshade_source: {
         type: 'raster-dem',
         encoding: 'terrarium',
@@ -30,6 +36,11 @@ const map = new maplibregl.Map({
     },
     layers: [
       {
+        id: 'osm',
+        type: 'raster',
+        source: 'osm',
+      },
+    ],
         id: 'hills',
         type: 'hillshade',
         source: 'hillshade_source',
